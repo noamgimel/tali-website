@@ -1,0 +1,63 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: he
+
+media_folder: images/posts
+public_folder: /images/posts
+
+collections:
+  - name: posts
+    label: מאמרים
+    files:
+      - name: posts_list
+        label: ניהול מאמרים
+        file: data/posts.json
+        fields:
+          - name: items
+            label: מאמרים
+            label_singular: מאמר
+            widget: list
+            summary: "{{fields.title}} | {{fields.category}} | {{fields.date}}"
+            fields:
+              - label: "מזהה (slug)"
+                name: slug
+                widget: string
+                hint: "אותיות לועזיות וקווים בלבד. לדוגמה: chasom-shkoofim"
+                pattern: ['^[a-z0-9-]+$', "רק אותיות קטנות באנגלית, מספרים וקווים"]
+              - label: כותרת
+                name: title
+                widget: string
+              - label: קטגוריה
+                name: category
+                widget: select
+                options:
+                  - מנהיגות
+                  - Scale
+                  - אימון מנהלים
+                  - תרבות ארגונית
+              - label: תאריך פרסום
+                name: date
+                widget: datetime
+                format: "YYYY-MM-DD"
+                date_format: "DD/MM/YYYY"
+                time_format: false
+              - label: תקציר קצר
+                name: excerpt
+                widget: text
+                hint: "2-3 משפטים שיופיעו בתצוגת הרשימה"
+              - label: תמונה ראשית
+                name: image
+                widget: image
+                required: false
+                hint: "מומלץ: 1200×630px"
+              - label: "זמן קריאה (דקות)"
+                name: readTime
+                widget: string
+                default: "5"
+                required: false
+              - label: תוכן המאמר
+                name: body
+                widget: markdown
+                hint: "ניתן להשתמש בכותרות (##), רשימות, הדגשות (**טקסט**) וכו'"

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">מאמר | אביטל סהר</title>
+  <meta name="description" id="pageDesc" content="" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .post-hero { background: var(--navy); padding: 140px 0 60px; }
+    .post-hero h1 { color: var(--white); font-size: clamp(1.8rem,3.5vw,2.8rem); margin-bottom: 20px; }
+    .post-meta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+    .post-date { color: rgba(255,255,255,0.55); font-size: 0.9rem; }
+    .post-read-time { color: rgba(255,255,255,0.55); font-size: 0.9rem; }
+    .post-category-tag { background: rgba(196,149,42,0.25); border: 1px solid rgba(196,149,42,0.4); color: var(--gold-light); padding: 4px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+    .post-body { max-width: 760px; margin: 0 auto; padding: 64px 0 96px; }
+    .post-body .post-image { border-radius: var(--radius-lg); margin-bottom: 48px; overflow: hidden; }
+    .post-body .post-image img { width: 100%; height: 400px; object-fit: cover; }
+    .post-body .post-image .img-placeholder { min-height: 360px; border-radius: var(--radius-lg); }
+    .post-content h2 { color: var(--navy); font-size: 1.5rem; margin: 40px 0 16px; }
+    .post-content h3 { color: var(--navy); font-size: 1.2rem; margin: 32px 0 12px; }
+    .post-content p { color: var(--text-medium); margin-bottom: 20px; line-height: 1.85; font-size: 1.05rem; }
+    .post-content ul, .post-content ol { margin: 0 24px 20px; }
+    .post-content li { color: var(--text-medium); margin-bottom: 10px; line-height: 1.7; font-size: 1.05rem; }
+    .post-content strong { color: var(--text-dark); font-weight: 600; }
+    .post-content blockquote { border-right: 4px solid var(--gold); padding: 16px 20px; background: var(--cream); margin: 32px 0; border-radius: 0 var(--radius) var(--radius) 0; }
+    .post-content blockquote p { margin: 0; font-style: italic; color: var(--text-dark); }
+    .post-back { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 32px; transition: color 0.2s; }
+    .post-back:hover { color: var(--white); }
+    .post-cta { background: var(--navy); border-radius: var(--radius-lg); padding: 48px; text-align: center; margin-top: 64px; }
+    .post-cta h3 { color: var(--white); margin-bottom: 12px; }
+    .post-cta p { color: rgba(255,255,255,0.65); margin-bottom: 28px; }
+    .post-share { display: flex; align-items: center; gap: 12px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .post-share-label { font-size: 0.9rem; font-weight: 600; color: var(--text-medium); }
+    .share-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-medium); transition: var(--transition); background: var(--white); cursor: pointer; }
+    .share-btn:hover { border-color: var(--navy); color: var(--navy); }
+    #loadingState { text-align: center; padding: 120px 0; color: var(--text-light); font-size: 1.1rem; }
+    #errorState { text-align: center; padding: 120px 0; }
+    @media (max-width: 768px) {
+      .post-body { padding: 40px 0 64px; }
+      .post-body .post-image img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span class="logo-main">אביטל סהר</span><span class="logo-sub">יועצת ארגונית · M.A</span></a>
+      <nav class="site-nav">
+        <a href="service-scale.html">ייעוץ אסטרטגי</a>
+        <a href="service-coaching.html">ייעוץ ואימון מנהלים</a>
+        <a href="service-leadership.html">פיתוח צוותים</a>
+        <a href="magazine.html" class="active">מגזין</a>
+        <a href="about.html">עליי</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:0529280254" class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.68 11.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/972529280254" target="_blank" rel="noopener" class="btn-icon whatsapp" aria-label="וואטסאפ"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.757.46 3.405 1.26 4.845L2 22l5.305-1.227A10.008 10.008 0 0 0 12.004 22C17.527 22 22 17.527 22 12.004 22 6.477 17.527 2 12.004 2zm0 18.122a8.109 8.109 0 0 1-4.138-1.134l-.297-.176-3.147.727.754-3.075-.196-.316A8.117 8.117 0 0 1 3.882 12c0-4.482 3.644-8.122 8.122-8.122S20.126 7.518 20.126 12c0 4.482-3.64 8.122-8.122 8.122z"/></svg></a>
+        <a href="contact.html" class="btn-contact">פגישת היכרות</a>
+      </div>
+      <button class="hamburger" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="service-scale.html">ייעוץ אסטרטגי וניהול Scale</a>
+  <a href="service-coaching.html">ייעוץ אסטרטגי ואימון מנהלים</a>
+  <a href="service-leadership.html">פיתוח צוותים והעצמת הון אנושי</a>
+  <a href="magazine.html">מגזין</a>
+  <a href="about.html">עליי</a>
+  <div class="mobile-menu-actions"><a href="contact.html" class="btn btn-primary">לתיאום פגישת היכרות</a></div>
+</nav>
+
+<!-- Hero -->
+<section class="post-hero" id="postHero" style="display:none;">
+  <div class="container">
+    <a href="magazine.html" class="post-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      חזרה למגזין
+    </a>
+    <div class="post-meta-row">
+      <span class="post-category-tag" id="postCategory"></span>
+      <span class="post-date" id="postDate"></span>
+      <span class="post-read-time" id="postReadTime"></span>
+    </div>
+    <h1 id="postTitle"></h1>
+  </div>
+</section>
+
+<!-- Loading -->
+<div id="loadingState" style="padding-top:140px;">טוען מאמר...</div>
+
+<!-- Error -->
+<div id="errorState" style="display:none; padding-top:140px;">
+  <div class="container">
+    <h2 style="color:var(--navy);">המאמר לא נמצא</h2>
+    <p>ייתכן שהכתובת שגויה.</p>
+    <a href="magazine.html" class="btn btn-primary mt-32">חזרה למגזין</a>
+  </div>
+</div>
+
+<!-- Post Body -->
+<main id="postBody" style="display:none;">
+  <div class="container">
+    <div class="post-body">
+      <div class="post-image" id="postImageWrap"></div>
+      <div class="post-content" id="postContent"></div>
+
+      <div class="post-share">
+        <span class="post-share-label">שתפו:</span>
+        <button class="share-btn" id="shareWhatsapp" title="שתף בוואטסאפ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.757.46 3.405 1.26 4.845L2 22l5.305-1.227A10.008 10.008 0 0 0 12.004 22C17.527 22 22 17.527 22 12.004 22 6.477 17.527 2 12.004 2zm0 18.122a8.109 8.109 0 0 1-4.138-1.134l-.297-.176-3.147.727.754-3.075-.196-.316A8.117 8.117 0 0 1 3.882 12c0-4.482 3.644-8.122 8.122-8.122S20.126 7.518 20.126 12c0 4.482-3.64 8.122-8.122 8.122z"/></svg>
+        </button>
+        <button class="share-btn" id="shareCopy" title="העתק קישור">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+
+      <div class="post-cta">
+        <h3>מוכנים להפוך מורכבות לבהירות?</h3>
+        <p>אני מזמינה אתכם לשיחת חשיבה לבחינת מודל הליווי המדויק ביותר עבורכם.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg">לתיאום פגישת היכרות</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="site-logo"><span class="logo-main">אביטל סהר</span><span class="logo-sub">יועצת ארגונית · M.A</span></div>
+        <p class="footer-tagline">Strategy. Leadership. Impact<br/>ליווי הנהלות בתהליכי צמיחה ושינוי</p>
+      </div>
+      <div class="footer-col">
+        <h5>שירותים</h5>
+        <div class="footer-links">
+          <a href="service-scale.html">אסטרטגיה וניהול Scale</a>
+          <a href="service-coaching.html">ליווי אסטרטגי ואימון מנהלים</a>
+          <a href="service-leadership.html">פיתוח מנהיגות וסינרגיה צוותית</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>ניווט</h5>
+        <div class="footer-links">
+          <a href="about.html">עליי</a>
+          <a href="magazine.html">מגזין</a>
+          <a href="contact.html">צרו קשר</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 אביטל סהר. כל הזכויות שמורות.</span>
+      <span>Strategy. Leadership. Impact</span>
+    </div>
+  </div>
+</footer>
+
+<!-- marked.js for markdown rendering -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('slug');
+
+  if (!slug) { showError(); return; }
+
+  try {
+    const res = await fetch('data/posts.json');
+    const data = await res.json();
+    const post = data.items.find(p => p.slug === slug);
+    if (!post) { showError(); return; }
+
+    // Set page meta
+    document.title = post.title + ' | אביטל סהר';
+    document.getElementById('pageTitle').textContent = post.title + ' | אביטל סהר';
+    document.getElementById('pageDesc').setAttribute('content', post.excerpt);
+
+    // Hero
+    document.getElementById('postTitle').textContent = post.title;
+    document.getElementById('postCategory').textContent = post.category;
+    document.getElementById('postDate').textContent = formatDate(post.date);
+    document.getElementById('postReadTime').textContent = post.readTime ? post.readTime + ' דקות קריאה' : '';
+
+    // Image
+    const imgWrap = document.getElementById('postImageWrap');
+    if (post.image) {
+      imgWrap.innerHTML = `<img src="${post.image}" alt="${post.title}" loading="lazy" />`;
+    } else {
+      imgWrap.innerHTML = `<div class="img-placeholder" style="min-height:300px;border-radius:12px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>תמונה למאמר</span></div>`;
+    }
+
+    // Content (markdown → HTML)
+    document.getElementById('postContent').innerHTML = marked.parse(post.body || '');
+
+    // Share buttons
+    const url = window.location.href;
+    document.getElementById('shareWhatsapp').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent(post.title + ' ' + url)}`);
+    document.getElementById('shareCopy').onclick = () => {
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.getElementById('shareCopy');
+        btn.style.color = 'var(--gold)';
+        btn.style.borderColor = 'var(--gold)';
+        setTimeout(() => { btn.style.color = ''; btn.style.borderColor = ''; }, 2000);
+      });
+    };
+
+    // Show
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('postHero').style.display = '';
+    document.getElementById('postBody').style.display = '';
+
+  } catch (e) {
+    showError();
+  }
+
+  function showError() {
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('errorState').style.display = '';
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+})();
+</script>
+</body>
+</html>
