@@ -22,7 +22,7 @@
   --radius: 6px;
   --radius-lg: 14px;
   --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Assistant', sans-serif;
 }
 
 /* ===== RESET ===== */
@@ -135,23 +135,13 @@ p { font-size: 1.05rem; color: var(--text-medium); }
 
 /* ===== SECTION HEADER ===== */
 .section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  display: block;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 14px;
-}
-.section-label::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 1px;
-  background: var(--gold);
-  flex-shrink: 0;
 }
 .section-title { color: var(--navy); margin-bottom: 16px; }
 .section-subtitle { font-size: 1.08rem; color: var(--text-medium); max-width: 640px; line-height: 1.75; }
@@ -206,12 +196,10 @@ p { font-size: 1.05rem; color: var(--text-medium); }
   line-height: 1.2;
 }
 .logo-sub {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 400;
-  font-style: italic;
   color: var(--text-light);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 .logo-placeholder {
   width: 140px;
@@ -345,12 +333,10 @@ p { font-size: 1.05rem; color: var(--text-medium); }
 }
 .hero h1 .highlight { color: var(--gold-light); }
 .hero-sub {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: rgba(255,255,255,0.7);
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.72);
   margin-bottom: 40px;
-  line-height: 1.6;
+  line-height: 1.7;
   font-weight: 300;
 }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -370,13 +356,11 @@ p { font-size: 1.05rem; color: var(--text-medium); }
 }
 .stat-item { text-align: right; }
 .stat-number {
-  font-family: var(--font-display);
-  font-size: 2.6rem;
-  font-weight: 500;
+  font-size: 2.4rem;
+  font-weight: 800;
   color: var(--gold-light);
   line-height: 1;
   margin-bottom: 6px;
-  letter-spacing: -0.02em;
 }
 .stat-label {
   font-size: 0.78rem;
@@ -425,12 +409,10 @@ p { font-size: 1.05rem; color: var(--text-medium); }
   text-align: center;
 }
 .about-badge .num {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 600;
+  font-size: 2.2rem;
+  font-weight: 800;
   color: var(--gold-light);
   line-height: 1;
-  letter-spacing: -0.02em;
 }
 .about-badge .label { font-size: 0.72rem; color: rgba(255,255,255,0.65); line-height: 1.3; margin-top: 6px; letter-spacing: 0.04em; }
 .about-short-text .section-subtitle { margin-bottom: 24px; }
@@ -529,7 +511,11 @@ p { font-size: 1.05rem; color: var(--text-medium); }
   color: rgba(255,255,255,0.4);
   margin-bottom: 32px;
 }
-.logos-track-wrapper { overflow: hidden; position: relative; }
+.logos-track-wrapper {
+  overflow: hidden;
+  position: relative;
+  direction: ltr; /* ensure track starts from left edge even on RTL page */
+}
 .logos-track-wrapper::before,
 .logos-track-wrapper::after {
   content: '';
@@ -543,10 +529,11 @@ p { font-size: 1.05rem; color: var(--text-medium); }
 .logos-track-wrapper::after { left: 0; background: linear-gradient(to right, var(--navy), transparent); }
 .logos-track {
   display: flex;
-  gap: 48px;
+  gap: 0; /* use margin-right on items instead so 50% is exactly one set */
   width: max-content;
   animation: marquee 28s linear infinite;
-  direction: ltr; /* force LTR so items start from the left regardless of page RTL */
+  direction: ltr;
+  will-change: transform;
 }
 .logos-track:hover { animation-play-state: paused; }
 @keyframes marquee {
@@ -575,11 +562,13 @@ p { font-size: 1.05rem; color: var(--text-medium); }
 .logo-item-img {
   background: rgba(255,255,255,0.06);
   padding: 10px 20px;
-  min-width: 140px;
+  width: 160px;
+  margin-right: 48px; /* spacing via margin so gap math is exact: 14*(160+48)=2912, 50%=1456=7 items */
+  flex-shrink: 0;
 }
 .logo-item-img img {
   height: 44px;
-  width: auto;
+  width: 100%;
   object-fit: contain;
   filter: brightness(0) invert(1);
   opacity: 0.55;
@@ -666,14 +655,9 @@ p { font-size: 1.05rem; color: var(--text-medium); }
 }
 .testimonial-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .testimonial-quote {
-  font-family: var(--font-display);
-  font-size: 5rem;
-  line-height: 0.7;
-  color: var(--gold-pale);
+  color: var(--gold);
   margin-bottom: 16px;
-  font-weight: 300;
-  user-select: none;
-  letter-spacing: -0.02em;
+  opacity: 0.5;
 }
 .testimonial-text {
   font-size: 0.93rem;
@@ -698,9 +682,8 @@ p { font-size: 1.05rem; color: var(--text-medium); }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--gold-light);
   flex-shrink: 0;
 }
@@ -875,15 +858,12 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
 .footer-brand .logo-main { color: var(--white); margin-bottom: 4px; }
 .footer-brand .logo-sub { color: rgba(255,255,255,0.4); }
 .footer-tagline {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 300;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.5);
   margin-top: 16px;
   margin-bottom: 24px;
-  line-height: 1.65;
-  letter-spacing: 0.01em;
+  line-height: 1.7;
 }
 .footer-social { display: flex; gap: 10px; }
 .footer-social a {
@@ -945,12 +925,12 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
 .page-hero::after {
   content: '';
   position: absolute;
-  bottom: -1px;
+  bottom: 0;
   right: 0;
   left: 0;
-  height: 56px;
+  height: 48px;
   background: var(--white);
-  clip-path: ellipse(58% 100% at 50% 100%);
+  clip-path: ellipse(55% 100% at 50% 100%);
 }
 .page-hero .container { position: relative; z-index: 1; }
 .page-hero h1 {
@@ -959,12 +939,11 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
   font-size: clamp(2rem, 4.5vw, 3rem);
 }
 .page-hero p {
-  color: rgba(255,255,255,0.62);
+  color: rgba(255,255,255,0.65);
   max-width: 520px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.2rem;
-  line-height: 1.55;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.65;
 }
 .breadcrumb {
   display: flex;
@@ -980,7 +959,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
 .breadcrumb-sep { opacity: 0.35; }
 
 /* ===== SERVICE PAGE ===== */
-.service-detail { padding: 80px 0; }
+.service-detail { padding: 80px 0 80px; margin-top: -1px; }
 .service-detail-inner {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -1354,9 +1333,9 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
   .stat-number { font-size: 2rem; }
 
   /* --- SECTION LABEL centered on mobile --- */
-  .section-label { justify-content: center; }
-  .section-header:not(.centered) .section-label { justify-content: center; }
-  .about-short-text .section-label { justify-content: center; }
+  .section-label { text-align: center; }
+  .section-header:not(.centered) .section-label { text-align: center; }
+  .about-short-text .section-label { text-align: center; }
   .section-header:not(.centered) { text-align: center; }
   .section-header:not(.centered) .section-subtitle { margin-left: auto; margin-right: auto; }
   .section-header:not(.centered) .divider { margin-left: auto; margin-right: auto; }
@@ -1450,7 +1429,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
   .magazine-grid { grid-template-columns: 1fr; }
 
   /* --- PAGE HERO --- */
-  .page-hero { padding: 110px 0 56px; }
+  .page-hero { padding: 110px 0 64px; }
   .page-hero h1 { text-align: center; font-size: 1.85rem; }
   .page-hero p { text-align: center; max-width: 100%; margin: 0 auto; font-size: 1rem; }
   .breadcrumb { justify-content: center; }
@@ -1507,7 +1486,8 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.6; }
   /* --- MISC --- */
   .featured-post-body { padding: 20px 16px; }
   .education-section { padding: 28px 16px; }
-  .page-hero { padding: 100px 0 48px; }
+  .page-hero { padding: 100px 0 64px; }
+  .page-hero::after { height: 28px; }
   .page-hero h1 { font-size: 1.6rem; }
   .section-header { margin-bottom: 28px; }
   .btn { padding: 12px 24px; font-size: 0.95rem; }
